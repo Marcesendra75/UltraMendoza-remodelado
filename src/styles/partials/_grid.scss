@@ -1,0 +1,274 @@
+// ============================================================
+//  _grid.scss — Ultra Mendoza
+//  Layouts: grid principal, destacados, secciones, publicidad
+// ============================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── SECCIÓN BASE ──────────────────────────────────────────────
+.section {
+  padding-block: $space-6;
+
+  @include respond-to('md') {
+    padding-block: $space-7;
+  }
+
+  // Fondo alternado para separar secciones visualmente
+  &--alt {
+    background-color: var(--bg-section);
+  }
+}
+
+// ── SECTION HEADING ───────────────────────────────────────────
+.section-heading {
+  @include section-heading;
+  margin-bottom: $space-5;
+
+  &--sm h2 { font-size: var(--fs-headline-sm); }
+}
+
+// ── PUBLICIDAD SUPERIOR (banner horizontal) ───────────────────
+.publi-banner {
+  background-color: var(--bg-section);
+  border: 1px dashed var(--border);
+  border-radius: $radius-lg;
+  min-height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin-block: $space-5;
+  overflow: hidden;
+
+  .publi-label {
+    @include label-caps(9px);
+    color: var(--text-meta);
+    opacity: 0.5;
+  }
+
+  img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: $radius-lg;
+  }
+
+  @include respond-to('md') { min-height: 120px; }
+}
+
+// ── GRID PRINCIPAL: hero + sidebar ───────────────────────────
+// Contenedor de la noticia principal con sidebar lateral
+.grid-main {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include respond-to('lg') {
+    grid-template-columns: 1fr $sidebar-width-desktop;
+    gap: $space-6;
+    align-items: start;
+  }
+
+  @include respond-to('xl') {
+    grid-template-columns: 1fr $sidebar-width-lg;
+  }
+}
+
+.grid-main__content { min-width: 0; }
+.grid-main__sidebar { min-width: 0; }
+
+// ── GRID DESTACADOS ───────────────────────────────────────────
+// Carrusel grande (2/3) + cards secundarias (1/3)
+.grid-destacados {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-5;
+
+  @include respond-to('lg') {
+    grid-template-columns: 1fr 340px;
+    gap: $space-5;
+    align-items: start;
+  }
+
+  @include respond-to('xl') {
+    grid-template-columns: 1fr 360px;
+  }
+}
+
+// Cards secundarias apiladas
+.grid-destacados__secondary {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+
+  @include respond-max('lg') {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-max('sm') {
+    grid-template-columns: 1fr;
+  }
+}
+
+// Columna izquierda del grid-destacados:
+// contiene los 3 carruseles apilados en columna
+.grid-destacados__carruseles {
+  display: flex;
+  flex-direction: column;
+  gap: $space-4;
+  min-width: 0;
+
+  // Todos los carruseles dentro tienen el mismo ancho
+  .carousel-wrap,
+  .publi-carousel-wrap {
+    width: 100%;
+  }
+}
+
+// ── GRID DE SECCIÓN (3 columnas) ─────────────────────────────
+// Para Mundo, Economía, etc. — grillas de noticias
+.grid-section {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+
+  @include respond-to('sm') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('lg') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  // Variante 4 columnas para secciones más densas
+  &--4col {
+    @include respond-to('xl') {
+      grid-template-columns: repeat(4, 1fr);
+    }
+  }
+
+  // Variante con primera card grande
+  &--featured {
+    @include respond-to('md') {
+      grid-template-columns: repeat(2, 1fr);
+
+      .card:first-child {
+        grid-column: span 2;
+
+        .card__img { height: 280px; }
+        .card__title { font-size: var(--fs-headline-md); }
+      }
+    }
+
+    @include respond-to('lg') {
+      grid-template-columns: repeat(3, 1fr);
+
+      .card:first-child {
+        grid-column: span 2;
+      }
+    }
+  }
+}
+
+// ── GRID MIXTO: texto + cards ─────────────────────────────────
+// Para artículo largo + noticias relacionadas al costado
+.grid-article {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include respond-to('lg') {
+    grid-template-columns: 1fr 300px;
+    align-items: start;
+  }
+}
+
+// ── CAROUSEL / SLIDER ────────────────────────────────────────
+// Wrapper para el carousel de Bootstrap
+.carousel-wrap {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+
+  // Ajuste de controles de Bootstrap al tema
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 48px;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  &:hover {
+    .carousel-control-prev,
+    .carousel-control-next {
+      opacity: 1;
+    }
+  }
+
+  .carousel-indicators [data-bs-target] {
+    width: 8px;
+    height: 8px;
+    border-radius: $radius-full;
+    background-color: rgba(255,255,255,0.6);
+    border: none;
+
+    &.active {
+      background-color: #ffffff;
+      width: 24px;
+    }
+  }
+
+  // Caption sobre imagen
+  .carousel-caption {
+    background: linear-gradient(
+      to top,
+      rgba(0,0,0,0.75) 0%,
+      transparent 100%
+    );
+    left: 0;
+    right: 0;
+    bottom: 0;
+    padding: $space-5 $space-5 $space-4;
+    border-radius: 0 0 $radius-lg $radius-lg;
+    text-align: left;
+
+    h5 {
+      font-family: var(--font-editorial);
+      font-size: var(--fs-headline-sm);
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: $space-2;
+
+      @include respond-to('md') {
+        font-size: var(--fs-headline-md);
+      }
+    }
+
+    p {
+      font-size: var(--fs-body-sm);
+      color: rgba(255,255,255,0.85);
+      margin: 0;
+
+      @include respond-max('sm') { display: none; }
+    }
+
+    .chip {
+      margin-bottom: $space-2;
+    }
+  }
+}
+
+// ── FOOTER DE SECCIÓN (ver más) ───────────────────────────────
+.section-footer {
+  text-align: center;
+  margin-top: $space-6;
+  padding-top: $space-5;
+  border-top: 1px solid var(--border);
+
+  .btn-ver-mas {
+    @include btn-secondary;
+    border-radius: $radius-full;
+    padding: 10px $space-6;
+  }
+}

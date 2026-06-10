@@ -1,0 +1,297 @@
+// ============================================================
+//  _navbar.scss — Ultra Mendoza
+//  Navbar sticky superior: logo, links, buscador, toggle tema
+// ============================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.navbar {
+  position: sticky;
+  top: 0;
+  z-index: $z-navbar;
+  background-color: var(--bg-nav);
+  border-bottom: 1px solid var(--border);
+  height: $navbar-height-mobile;
+  display: flex;
+  align-items: center;
+
+  @include respond-to('lg') {
+    height: $navbar-height-desktop;
+  }
+
+  .container {
+    @include flex-between;
+    gap: $space-4;
+  }
+}
+
+// ── BRAND / LOGO ─────────────────────────────────────────────
+.navbar-brand {
+  font-family: var(--font-editorial);
+  font-size: 18px;
+  font-weight: 700;
+  color: var(--text-body);
+  text-decoration: none;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: $transition-fast;
+
+  // "Ultra" — rojo Bordeaux
+  .palabra-1 {
+    color: var(--accent);
+    transition: $transition-fast;
+  }
+
+  // "Mendoza" — gris calido, nunca negro puro
+  // Modo claro: #544341 · Modo oscuro: #dac1bf
+  .palabra-2 {
+    color: var(--color-on-surface-variant);
+    font-style: italic;
+    transition: $transition-fast;
+  }
+
+  &:hover {
+    .palabra-1 { color: var(--accent-light); }
+    .palabra-2 { color: var(--color-outline); }
+  }
+
+  @include respond-to('lg') {
+    font-size: 22px;
+  }
+}
+
+// ── LINKS DE NAVEGACIÓN ──────────────────────────────────────
+.navbar-links {
+  display: none;
+  list-style: none;
+  gap: $space-5;
+  align-items: center;
+  margin: 0;
+  padding: 0;
+
+  @include respond-to('lg') {
+    display: flex;
+  }
+
+  li a {
+    @include nav-link;
+    @include focus-ring;
+  }
+}
+
+// ── ÁREA DERECHA (buscador + toggle) ─────────────────────────
+.navbar-right {
+  @include flex-gap($space-3);
+  margin-left: auto;
+}
+
+// ── BUSCADOR ─────────────────────────────────────────────────
+.navbar-search {
+  display: none;
+
+  @include respond-to('md') {
+    display: flex;
+    align-items: center;
+    gap: $space-2;
+  }
+
+  .search-input {
+    background-color: var(--bg-section);
+    border: 1px solid var(--border);
+    border-radius: $radius-full;
+    padding: 6px 14px;
+    font-family: var(--font-ui);
+    font-size: var(--fs-caption);
+    color: var(--text-body);
+    width: 160px;
+    transition: $transition-base;
+
+    &::placeholder {
+      color: var(--text-meta);
+    }
+
+    &:focus {
+      outline: none;
+      border-color: var(--accent);
+      width: 200px;
+      background-color: var(--bg-card);
+    }
+
+    @include respond-to('xl') {
+      width: 200px;
+      &:focus { width: 260px; }
+    }
+  }
+
+  .search-btn {
+    @include btn-ghost;
+    padding: 6px 14px;
+    font-size: var(--fs-caption);
+    border-radius: $radius-full;
+  }
+}
+
+// ── TOGGLE TEMA ───────────────────────────────────────────────
+.theme-toggle-btn {
+  @include flex-center;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-full;
+  background-color: var(--bg-section);
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: $transition-base;
+  flex-shrink: 0;
+  @include focus-ring;
+
+  &:hover {
+    background-color: var(--bg-chip);
+    border-color: var(--border-strong);
+  }
+
+  .icon-dark,
+  .icon-light {
+    font-size: 16px;
+    line-height: 1;
+  }
+
+  // Modo claro: muestra luna, oculta sol
+  .icon-light { display: none; }
+  .icon-dark  { display: block; }
+}
+
+// En modo oscuro: muestra sol, oculta luna
+[data-theme="dark"] .theme-toggle-btn {
+  .icon-dark  { display: none; }
+  .icon-light { display: block; }
+}
+
+// ── HAMBURGER (mobile) ────────────────────────────────────────
+.navbar-toggler {
+  @include flex-center;
+  width: 36px;
+  height: 36px;
+  border-radius: $radius-md;
+  background-color: transparent;
+  border: 1px solid var(--border);
+  cursor: pointer;
+  transition: $transition-fast;
+  @include focus-ring;
+
+  @include respond-to('lg') {
+    display: none;
+  }
+
+  &:hover {
+    background-color: var(--bg-section);
+  }
+
+  // Ícono hamburguesa con CSS puro
+  .toggler-icon {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+    width: 18px;
+
+    span {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background-color: var(--text-body);
+      border-radius: $radius-full;
+      transition: $transition-base;
+    }
+  }
+
+  // Animación a X cuando está abierto
+  &.is-open .toggler-icon {
+    span:nth-child(1) {
+      transform: translateY(7px) rotate(45deg);
+    }
+    span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    span:nth-child(3) {
+      transform: translateY(-7px) rotate(-45deg);
+    }
+  }
+}
+
+// ── MENÚ MOBILE (dropdown) ───────────────────────────────────
+.navbar-collapse {
+  display: none;
+  position: absolute;
+  top: $navbar-height-mobile;
+  left: 0;
+  right: 0;
+  background-color: var(--bg-nav);
+  border-bottom: 1px solid var(--border);
+  padding: $space-4;
+  box-shadow: var(--shadow-elevated);
+  z-index: $z-dropdown;
+
+  &.is-open {
+    display: block;
+  }
+
+  @include respond-to('lg') {
+    display: none !important;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 $space-4;
+
+    li a {
+      display: block;
+      padding: $space-3 0;
+      border-bottom: 1px solid var(--border);
+      font-family: var(--font-ui);
+      font-size: var(--fs-label-sm);
+      font-weight: 600;
+      letter-spacing: var(--ls-label-sm);
+      text-transform: uppercase;
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: $transition-fast;
+
+      &:hover,
+      &.active {
+        color: var(--accent);
+        padding-left: $space-2;
+      }
+    }
+  }
+
+  // Buscador en mobile
+  .mobile-search {
+    display: flex;
+    gap: $space-2;
+
+    input {
+      flex: 1;
+      background-color: var(--bg-section);
+      border: 1px solid var(--border);
+      border-radius: $radius-full;
+      padding: 8px 16px;
+      font-size: var(--fs-body-sm);
+      color: var(--text-body);
+
+      &::placeholder { color: var(--text-meta); }
+      &:focus {
+        outline: none;
+        border-color: var(--accent);
+      }
+    }
+
+    button {
+      @include btn-primary;
+      padding: 8px 16px;
+      font-size: var(--fs-caption);
+      border-radius: $radius-full;
+    }
+  }
+}

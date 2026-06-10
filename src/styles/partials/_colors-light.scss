@@ -1,0 +1,108 @@
+// ============================================================
+//  _colors-light.scss — Ultra Mendoza · Modo Claro
+//  Paleta "Vinícola Editorial" basada en terroir del Cuyo
+//  Se aplica en :root  (default = claro)
+// ============================================================
+
+:root,
+[data-theme="light"] {
+
+  // ── SUPERFICIES ────────────────────────────────────────────
+  --color-surface:                  #f9f9f9;
+  --color-surface-dim:              #dadada;
+  --color-surface-bright:           #f9f9f9;
+  --color-surface-container-lowest: #ffffff;
+  --color-surface-container-low:    #f3f3f3;
+  --color-surface-container:        #eeeeee;
+  --color-surface-container-high:   #e8e8e8;
+  --color-surface-container-highest:#e2e2e2;
+  --color-background:               #f9f9f9;
+
+  // ── TEXTO SOBRE SUPERFICIES ────────────────────────────────
+  --color-on-surface:               #1a1c1c;
+  --color-on-surface-variant:       #544341;
+  --color-on-background:            #1a1c1c;
+
+  // ── INVERSAS ──────────────────────────────────────────────
+  --color-inverse-surface:          #2f3131;
+  --color-inverse-on-surface:       #f0f1f1;
+
+  // ── BORDES / DIVISORES ────────────────────────────────────
+  --color-outline:                  #877270;
+  --color-outline-variant:          #dac1bf;
+
+  // ── PRIMARIO: Bordeaux ────────────────────────────────────
+  // Rojo vino profundo — brand mark, CTA, headers de sección
+  --color-primary:                  #2a0002;
+  --color-on-primary:               #ffffff;
+  --color-primary-container:        #4a0e0e;
+  --color-on-primary-container:     #cc726d;
+  --color-primary-fixed:            #ffdad7;
+  --color-primary-fixed-dim:        #ffb3ad;
+  --color-on-primary-fixed:         #3d0506;
+  --color-on-primary-fixed-variant: #77302d;
+  --color-inverse-primary:          #ffb3ad;
+  --color-surface-tint:             #954742;
+
+  // ── SECUNDARIO: Champagne ─────────────────────────────────
+  // Arenoso suave — secciones especiales, chips, callouts
+  --color-secondary:                #675d4e;
+  --color-on-secondary:             #ffffff;
+  --color-secondary-container:      #efe0cd;
+  --color-on-secondary-container:   #6d6354;
+  --color-secondary-fixed:          #efe0cd;
+  --color-secondary-fixed-dim:      #d2c4b2;
+  --color-on-secondary-fixed:       #221a0f;
+  --color-on-secondary-fixed-variant:#4f4538;
+
+  // ── TERCIARIO: Noche mendocina ────────────────────────────
+  --color-tertiary:                 #001022;
+  --color-on-tertiary:              #ffffff;
+  --color-tertiary-container:       #152539;
+  --color-on-tertiary-container:    #7c8da4;
+  --color-tertiary-fixed:           #d3e4fe;
+  --color-tertiary-fixed-dim:       #b7c8e1;
+  --color-on-tertiary-fixed:        #0b1c30;
+  --color-on-tertiary-fixed-variant:#38485d;
+
+  // ── ERROR ─────────────────────────────────────────────────
+  --color-error:                    #ba1a1a;
+  --color-on-error:                 #ffffff;
+  --color-error-container:          #ffdad6;
+  --color-on-error-container:       #93000a;
+
+  // ── VARIANTE DE SUPERFICIE ────────────────────────────────
+  --color-surface-variant:          #e2e2e2;
+
+  // ── ALIAS FUNCIONALES (usados en componentes) ─────────────
+  // Estos alias simplifican el uso en _navbar, _cards, etc.
+  --bg:              var(--color-background);
+  --bg-card:         var(--color-surface-container-lowest); // #fff
+  --bg-nav:          var(--color-surface-container-lowest); // #fff
+  --bg-section:      var(--color-surface-container-low);    // #f3f3f3
+  --bg-chip:         var(--color-secondary-container);      // #efe0cd
+  --bg-breaking:     var(--color-primary-container);        // #4a0e0e
+  --bg-sidebar:      var(--color-surface-container-low);
+
+  --text-heading:    var(--color-primary);                  // #2a0002
+  --text-body:       var(--color-on-surface);               // #1a1c1c
+  --text-secondary:  var(--color-on-surface-variant);       // #544341
+  --text-chip:       var(--color-primary-container);        // #4a0e0e
+  --text-breaking:   #ffffff;
+  --text-meta:       var(--color-outline);                  // #877270
+
+  --accent:          var(--color-primary-container);        // #4a0e0e
+  --accent-light:    var(--color-on-primary-container);     // #cc726d
+  --accent-soft:     var(--color-secondary-container);      // #efe0cd
+
+  --border:          var(--color-outline-variant);          // #dac1bf
+  --border-strong:   var(--color-outline);                  // #877270
+  --divider:         var(--color-outline-variant);
+
+  --shadow-card:     0 2px 12px rgba(0, 0, 0, 0.06);
+  --shadow-elevated: 0 4px 24px rgba(0, 0, 0, 0.10);
+
+  // ── ESTADO: UP/DOWN (cotizaciones) ────────────────────────
+  --color-up:        #2e7d32;
+  --color-down:      #c62828;
+}

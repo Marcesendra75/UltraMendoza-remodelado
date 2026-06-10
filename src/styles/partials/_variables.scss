@@ -1,0 +1,105 @@
+// ============================================================
+//  _variables.scss — Ultra Mendoza
+//  Tokens base: espaciado, radios, sombras, z-index, breakpoints
+//  NO incluye colores (ver _colors-light y _colors-dark)
+// ============================================================
+
+// ── ESPACIADO (escala de 4px) ────────────────────────────────
+$space-1:   4px;
+$space-2:   8px;
+$space-3:  12px;
+$space-4:  16px;
+$space-5:  24px;
+$space-6:  32px;
+$space-7:  40px;
+$space-8:  48px;
+$space-9:  64px;
+$space-10: 80px;
+
+// Alias semánticos
+$spacing-xs:     $space-2;
+$spacing-sm:     $space-4;
+$spacing-md:     $space-5;
+$spacing-lg:     $space-7;
+$spacing-xl:     $space-9;
+$gutter:         $space-5;   // 24px — gutter de grilla
+$margin-mobile:  $space-4;   // 16px
+$margin-desktop: $space-9;   // 64px
+
+// Ancho máximo del contenedor de contenido
+$max-width:      1200px;
+$max-width-text:  780px;   // para artículos de lectura larga
+
+// ── BORDER RADIUS ────────────────────────────────────────────
+$radius-xs:   2px;
+$radius-sm:   4px;
+$radius-md:   8px;
+$radius-lg:  12px;
+$radius-xl:  16px;
+$radius-full: 9999px;
+
+// ── SOMBRAS ──────────────────────────────────────────────────
+// Nivel 0 → background / Nivel 1 → cards / Nivel 2 → modals
+$shadow-0: none;
+$shadow-1: 0 2px 12px rgba(0, 0, 0, 0.06);
+$shadow-2: 0 4px 24px rgba(0, 0, 0, 0.10);
+$shadow-3: 0 8px 40px rgba(0, 0, 0, 0.14);
+
+// Sombra dark mode (más pronunciada)
+$shadow-dark-1: 0 2px 12px rgba(0, 0, 0, 0.30);
+$shadow-dark-2: 0 4px 24px rgba(0, 0, 0, 0.45);
+$shadow-dark-3: 0 8px 40px rgba(0, 0, 0, 0.55);
+
+// ── Z-INDEX ──────────────────────────────────────────────────
+$z-base:       1;
+$z-card:      10;
+$z-dropdown:  100;
+$z-sticky:    200;
+$z-navbar:    300;
+$z-modal:     400;
+$z-toast:     500;
+
+// ── TRANSICIONES ─────────────────────────────────────────────
+$transition-fast:   all 0.15s ease;
+$transition-base:   all 0.25s ease;
+$transition-slow:   all 0.40s ease;
+$transition-theme:  background-color 0.30s ease,
+                    color 0.30s ease,
+                    border-color 0.30s ease;
+
+// ── BREAKPOINTS ──────────────────────────────────────────────
+$bp-xs:   375px;   // mobile pequeño
+$bp-sm:   576px;   // mobile grande
+$bp-md:   768px;   // tablet
+$bp-lg:   992px;   // desktop pequeño
+$bp-xl:  1200px;   // desktop estándar
+$bp-xxl: 1440px;   // desktop grande
+
+// ── GRILLA (12 columnas Bootstrap-compatible) ─────────────────
+$grid-columns:  12;
+$grid-gutter:   $gutter;
+
+// ── NAVBAR ───────────────────────────────────────────────────
+$navbar-height-mobile:  56px;
+$navbar-height-desktop: 64px;
+
+// ── BREAKING NEWS BAR ────────────────────────────────────────
+$breaking-height: 36px;
+
+// ── CARDS ────────────────────────────────────────────────────
+$card-padding:        $space-5;    // 24px
+$card-padding-sm:     $space-4;    // 16px
+$card-radius:         $radius-lg;  // 12px
+$card-img-ratio-hero: 56.25%;     // 16:9
+$card-img-ratio-dest: 60%;        // proporción destacados
+$card-img-ratio-mini: 50%;        // proporción mini-cards
+
+// ── TIPOGRAFÍA — ver detalle en _typography.scss ─────────────
+$font-editorial: 'Playfair Display', Georgia, serif;
+$font-editorial-dark: 'Libre Caslon Text', Georgia, serif;
+$font-body:      'Inter', system-ui, sans-serif;
+$font-body-dark: 'Literata', Georgia, serif;
+
+// ── SIDEBAR ──────────────────────────────────────────────────
+$sidebar-width-desktop: 280px;
+$sidebar-width-lg:      300px;

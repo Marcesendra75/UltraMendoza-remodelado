@@ -1,0 +1,236 @@
+// ============================================================
+//  _sidebar.scss — Ultra Mendoza
+//  Sidebar: publicidad, dólar, clima, noticias relacionadas
+// ============================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── SIDEBAR CONTENEDOR ────────────────────────────────────────
+.sidebar {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  width: 100%;
+
+  @include respond-to('lg') {
+    width: $sidebar-width-desktop;
+    flex-shrink: 0;
+  }
+
+  @include respond-to('xl') {
+    width: $sidebar-width-lg;
+  }
+}
+
+// ── WIDGET BASE ───────────────────────────────────────────────
+.widget {
+  @include card($padding: $space-4, $radius: $radius-lg);
+
+  &__title {
+    @include label-caps(var(--fs-label-sm));
+    color: var(--text-meta);
+    border-bottom: 1px solid var(--border);
+    padding-bottom: $space-2;
+    margin-bottom: $space-3;
+  }
+}
+
+// ── WIDGET PUBLICIDAD ─────────────────────────────────────────
+.widget--publi {
+  background-color: var(--bg-section);
+  border: 1px dashed var(--border);
+  border-radius: $radius-lg;
+  min-height: 200px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-4;
+
+  .publi-label {
+    @include label-caps(9px);
+    color: var(--text-meta);
+    opacity: 0.6;
+  }
+
+  // Contenedor para imagen de publicidad
+  .publi-img {
+    width: 100%;
+    border-radius: $radius-md;
+    overflow: hidden;
+
+    img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+  }
+
+  // Carousel de publicidades
+  .carousel {
+    width: 100%;
+  }
+}
+
+// ── WIDGET DÓLAR / COTIZACIONES ───────────────────────────────
+.widget--dolar {
+  .widget__row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: $space-2 0;
+    border-bottom: 1px solid var(--border);
+    font-family: var(--font-ui);
+    font-size: var(--fs-body-sm);
+
+    &:last-child { border-bottom: none; }
+  }
+
+  .widget__label {
+    color: var(--text-secondary);
+    font-size: var(--fs-body-sm);
+  }
+
+  .widget__value {
+    font-weight: 700;
+    color: var(--text-heading);
+    font-size: var(--fs-body-md);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .widget__change {
+    font-size: var(--fs-caption);
+    font-weight: 600;
+    min-width: 46px;
+    text-align: right;
+
+    &--up   { color: var(--color-up); }
+    &--down { color: var(--color-down); }
+
+    &--up::before   { content: '▲ '; }
+    &--down::before { content: '▼ '; }
+  }
+}
+
+// ── WIDGET TIEMPO / CLIMA ─────────────────────────────────────
+.widget--clima {
+  .clima-main {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: $space-3;
+  }
+
+  .clima-temp {
+    font-family: var(--font-editorial);
+    font-size: 42px;
+    font-weight: 700;
+    color: var(--text-heading);
+    line-height: 1;
+  }
+
+  .clima-icon {
+    font-size: 40px;
+    line-height: 1;
+  }
+
+  .clima-desc {
+    font-family: var(--font-ui);
+    font-size: var(--fs-body-sm);
+    color: var(--text-secondary);
+    margin-bottom: $space-3;
+  }
+
+  .clima-forecast {
+    display: flex;
+    gap: $space-2;
+    border-top: 1px solid var(--border);
+    padding-top: $space-3;
+  }
+
+  .clima-day {
+    flex: 1;
+    text-align: center;
+    font-family: var(--font-ui);
+
+    .day-name {
+      font-size: var(--fs-caption);
+      color: var(--text-meta);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      margin-bottom: 3px;
+    }
+
+    .day-icon { font-size: 18px; margin-bottom: 3px; }
+
+    .day-temp {
+      font-size: var(--fs-body-sm);
+      font-weight: 600;
+      color: var(--text-body);
+    }
+  }
+}
+
+// ── WIDGET NOTICIAS RELACIONADAS ──────────────────────────────
+.widget--relacionadas {
+  .widget__list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .widget__item {
+    display: flex;
+    gap: $space-3;
+    padding: $space-3 0;
+    border-bottom: 1px solid var(--border);
+    text-decoration: none;
+    transition: $transition-fast;
+
+    &:last-child { border-bottom: none; }
+
+    &:hover {
+      .item-title { color: var(--accent); }
+    }
+  }
+
+  .item-img {
+    width: 72px;
+    height: 54px;
+    border-radius: $radius-sm;
+    overflow: hidden;
+    flex-shrink: 0;
+    background-color: var(--bg-section);
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  .item-content {
+    flex: 1;
+    min-width: 0;
+  }
+
+  .item-title {
+    font-family: var(--font-editorial);
+    font-size: var(--fs-body-sm);
+    font-weight: 600;
+    color: var(--text-heading);
+    line-height: 1.3;
+    @include text-clamp(2);
+    transition: $transition-fast;
+  }
+
+  .item-meta {
+    @include meta-text;
+    margin-top: 4px;
+  }
+}

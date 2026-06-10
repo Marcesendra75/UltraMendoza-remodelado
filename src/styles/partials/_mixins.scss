@@ -1,0 +1,304 @@
+// ============================================================
+//  _mixins.scss — Ultra Mendoza
+//  Mixins reutilizables en todos los componentes
+// ============================================================
+
+@use 'variables' as *;
+
+// Reexporta los mixins tipográficos para que los partials
+// solo necesiten @use 'mixins' as * y tengan todo disponible
+@forward 'typography' show label-caps, meta-text, editorial,
+                            display-title, body-text;
+
+// ── RESPONSIVE ───────────────────────────────────────────────
+// Uso: @include respond-to('md') { ... }
+@mixin respond-to($bp) {
+  @if $bp == 'xs'  { @media (min-width: #{$bp-xs})  { @content; } }
+  @else if $bp == 'sm'  { @media (min-width: #{$bp-sm})  { @content; } }
+  @else if $bp == 'md'  { @media (min-width: #{$bp-md})  { @content; } }
+  @else if $bp == 'lg'  { @media (min-width: #{$bp-lg})  { @content; } }
+  @else if $bp == 'xl'  { @media (min-width: #{$bp-xl})  { @content; } }
+  @else if $bp == 'xxl' { @media (min-width: #{$bp-xxl}) { @content; } }
+}
+
+// Max-width (mobile-first inverso)
+@mixin respond-max($bp) {
+  @if $bp == 'xs'  { @media (max-width: #{$bp-xs - 1})  { @content; } }
+  @else if $bp == 'sm'  { @media (max-width: #{$bp-sm - 1})  { @content; } }
+  @else if $bp == 'md'  { @media (max-width: #{$bp-md - 1})  { @content; } }
+  @else if $bp == 'lg'  { @media (max-width: #{$bp-lg - 1})  { @content; } }
+  @else if $bp == 'xl'  { @media (max-width: #{$bp-xl - 1})  { @content; } }
+}
+
+// ── FLEXBOX HELPERS ──────────────────────────────────────────
+@mixin flex-center {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+@mixin flex-between {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+@mixin flex-column {
+  display: flex;
+  flex-direction: column;
+}
+
+@mixin flex-gap($gap) {
+  display: flex;
+  align-items: center;
+  gap: $gap;
+}
+
+// ── CARD BASE ────────────────────────────────────────────────
+// Uso: @include card; o @include card($padding: 20px);
+@mixin card($padding: $card-padding, $radius: $card-radius) {
+  background-color: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: $radius;
+  padding: $padding;
+  box-shadow: var(--shadow-card);
+  transition: $transition-base;
+}
+
+// Card con hover elevado
+@mixin card-hover {
+  @include card;
+  cursor: pointer;
+
+  &:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-2px);
+    border-color: var(--border-strong);
+  }
+}
+
+// ── IMAGEN CON ASPECT RATIO ──────────────────────────────────
+// Uso: @include aspect-ratio(56.25%); → 16:9
+@mixin aspect-ratio($ratio: 56.25%) {
+  position: relative;
+  overflow: hidden;
+
+  &::before {
+    content: '';
+    display: block;
+    padding-top: $ratio;
+  }
+
+  > img,
+  > .card-img-inner {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.4s ease;
+  }
+
+  &:hover > img {
+    transform: scale(1.03);
+  }
+}
+
+// ── CHIP / ETIQUETA DE CATEGORÍA ─────────────────────────────
+@mixin chip($size: var(--fs-label-sm)) {
+  display: inline-block;
+  background-color: var(--bg-chip);
+  color: var(--text-chip);
+  font-family: var(--font-ui);
+  font-size: $size;
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  padding: 3px 9px;
+  border-radius: $radius-full;
+  white-space: nowrap;
+  transition: $transition-fast;
+}
+
+// ── BOTONES ──────────────────────────────────────────────────
+@mixin btn-base {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.03em;
+  border-radius: $radius-lg;
+  padding: 10px 20px;
+  border: none;
+  cursor: pointer;
+  text-decoration: none;
+  transition: $transition-base;
+  white-space: nowrap;
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+}
+
+@mixin btn-primary {
+  @include btn-base;
+  background-color: var(--color-primary-container);
+  color: #ffffff;
+
+  &:hover {
+    background-color: var(--color-primary);
+    color: #ffffff;
+  }
+}
+
+@mixin btn-secondary {
+  @include btn-base;
+  background-color: transparent;
+  color: var(--accent);
+  border: 1.5px solid var(--accent);
+
+  &:hover {
+    background-color: var(--accent);
+    color: #ffffff;
+  }
+}
+
+@mixin btn-ghost {
+  @include btn-base;
+  background-color: transparent;
+  color: var(--text-secondary);
+  border: 1px solid var(--border);
+
+  &:hover {
+    background-color: var(--bg-section);
+    color: var(--text-body);
+    border-color: var(--border-strong);
+  }
+}
+
+// ── LINK DE NAVEGACIÓN ───────────────────────────────────────
+@mixin nav-link {
+  font-family: var(--font-ui);
+  font-size: var(--fs-label-sm);
+  font-weight: 600;
+  letter-spacing: var(--ls-label-sm);
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  padding-bottom: 2px;
+  border-bottom: 2px solid transparent;
+  transition: $transition-fast;
+
+  &:hover,
+  &.active {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+}
+
+// ── SECTION HEADING (título de sección con línea) ────────────
+@mixin section-heading {
+  display: flex;
+  align-items: center;
+  gap: $space-4;
+  margin-bottom: $space-5;
+
+  h2 {
+    font-family: var(--font-editorial);
+    font-size: var(--fs-headline-md);
+    font-weight: 700;
+    color: var(--text-body);
+    white-space: nowrap;
+  }
+
+  &::after {
+    content: '';
+    flex: 1;
+    height: 1px;
+    background-color: var(--border);
+  }
+}
+
+// ── TRUNCAR TEXTO ────────────────────────────────────────────
+@mixin text-clamp($lines: 2) {
+  display: -webkit-box;
+  -webkit-line-clamp: $lines;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+// ── SCROLLBAR PERSONALIZADA ──────────────────────────────────
+@mixin custom-scrollbar {
+  scrollbar-width: thin;
+  scrollbar-color: var(--border) transparent;
+
+  &::-webkit-scrollbar       { width: 4px; height: 4px; }
+  &::-webkit-scrollbar-track { background: transparent; }
+  &::-webkit-scrollbar-thumb {
+    background-color: var(--border);
+    border-radius: $radius-full;
+  }
+}
+
+// ── CONTAINER ────────────────────────────────────────────────
+@mixin container {
+  width: 100%;
+  max-width: $max-width;
+  margin-inline: auto;
+  padding-inline: $margin-mobile;
+
+  @include respond-to('md') {
+    padding-inline: $space-5;
+  }
+
+  @include respond-to('xl') {
+    padding-inline: $space-7;
+  }
+}
+
+// ── SKELETON LOADER ──────────────────────────────────────────
+@mixin skeleton {
+  background: linear-gradient(
+    90deg,
+    var(--bg-section) 25%,
+    var(--bg-card)    50%,
+    var(--bg-section) 75%
+  );
+  background-size: 200% 100%;
+  animation: skeleton-loading 1.4s ease infinite;
+  border-radius: $radius-sm;
+}
+
+@keyframes skeleton-loading {
+  0%   { background-position: 200% 0; }
+  100% { background-position: -200% 0; }
+}
+
+// ── VISUALLY HIDDEN (accesibilidad) ──────────────────────────
+@mixin visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+// ── FOCUS VISIBLE ────────────────────────────────────────────
+@mixin focus-ring {
+  &:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+    border-radius: $radius-sm;
+  }
+}

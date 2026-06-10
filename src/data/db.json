@@ -1,0 +1,127 @@
+{
+    "noticias": [
+      {
+        "id": "1",
+        "seccion": "principal",
+        "chip_clase": "chip--politica",
+        "titulo": "La Legislatura aprobó el presupuesto provincial 2027 con amplia mayoría",
+        "bajada": "El proyecto fue aprobado con 34 votos a favor y garantiza partidas especiales para educación, salud e infraestructura hídrica en todos los departamentos.",
+        "imagen": "/imagenes/principal.jpg",
+        "autor": "Redacción UM",
+        "fecha": "Hoy, 09:30",
+        "href": "#",
+        "destacada": true,
+        "activo": true
+      },
+      {
+        "id": "2",
+        "seccion": "sociedad",
+        "chip_clase": "chip--sociedad",
+        "titulo": "Nuevo hospital de alta complejidad en el Este mendocino",
+        "bajada": "La obra demandará una inversión de 2.500 millones de pesos y tendrá capacidad para 150 camas.",
+        "imagen": "/imagenes/sociedad-1.jpg",
+        "autor": "Redacción UM",
+        "fecha": "Hace 2 horas",
+        "href": "#",
+        "destacada": true,
+        "activo": true
+      },
+      {
+        "id": "3",
+        "seccion": "deporte",
+        "chip_clase": "chip--deporte",
+        "titulo": "Godoy Cruz clasificó a semifinales de la Copa Argentina",
+        "bajada": "El Tomba venció 2 a 1 al equipo cordobés y avanza en el torneo nacional.",
+        "imagen": "/imagenes/deporte-1.jpg",
+        "autor": "Deportes UM",
+        "fecha": "Hace 4 horas",
+        "href": "#",
+        "destacada": true,
+        "activo": true
+      },
+      {
+        "id": "4",
+        "seccion": "economia",
+        "chip_clase": "chip--economia",
+        "titulo": "Vendimia 2026 batió récord histórico de exportaciones de vino fino",
+        "bajada": "Las bodegas mendocinas exportaron un 18% más que el año anterior.",
+        "imagen": "/imagenes/economia-1.jpg",
+        "autor": "Redacción UM",
+        "fecha": "Hace 6 horas",
+        "href": "#",
+        "destacada": true,
+        "activo": true
+      },
+      {
+        "id": "5",
+        "seccion": "mundo",
+        "chip_clase": "chip--mundo",
+        "titulo": "Cumbre del G20 define agenda climática para 2030",
+        "bajada": "Los líderes mundiales acordaron reducir emisiones de carbono en un 40% para fin de la década.",
+        "imagen": "/imagenes/mundo-1.jpg",
+        "autor": "Redacción UM",
+        "fecha": "Hace 1 hora",
+        "href": "#",
+        "destacada": false,
+        "activo": true
+      },
+      {
+        "id": "6",
+        "seccion": "turismo",
+        "chip_clase": "chip--turismo",
+        "titulo": "El Valle de Uco suma nuevas rutas enoturísticas para el invierno",
+        "bajada": "Las bodegas de la zona presentaron un circuito de 7 días con experiencias únicas.",
+        "imagen": "/imagenes/turismo-1.jpg",
+        "autor": "Redacción UM",
+        "fecha": "Ayer",
+        "href": "#",
+        "destacada": false,
+        "activo": true
+      },
+      {
+        "id": "7",
+        "seccion": "policiales",
+        "chip_clase": "chip--policiales",
+        "titulo": "Desarticulan banda dedicada al robo de vehículos en el Gran Mendoza",
+        "bajada": "La Policía recuperó 12 automóviles y detuvo a 5 personas en un operativo conjunto.",
+        "imagen": "/imagenes/policiales-1.jpg",
+        "autor": "Redacción UM",
+        "fecha": "Hace 3 horas",
+        "href": "#",
+        "destacada": false,
+        "activo": true
+      },
+      {
+        "id": "8",
+        "seccion": "tecnologia",
+        "chip_clase": "chip--tecnologia",
+        "titulo": "Mendoza avanza en inteligencia artificial aplicada a la vitivinicultura",
+        "bajada": "Startups locales desarrollan sistemas de IA para optimizar la cosecha y predecir la calidad del vino.",
+        "imagen": "/imagenes/tecnologia-1.jpg",
+        "autor": "Redacción UM",
+        "fecha": "Hace 5 horas",
+        "href": "#",
+        "destacada": false,
+        "activo": true
+      }
+    ],
+    "breaking": [
+      { "id": "1", "texto": "El gobernador presentó el plan de obras para el interior provincial", "href": "#", "orden": 1, "activo": true },
+      { "id": "2", "texto": "Alerta meteorológica por vientos Zonda en el Gran Mendoza", "href": "#", "orden": 2, "activo": true },
+      { "id": "3", "texto": "Godoy Cruz empató ante Estudiantes en el Malvinas Argentinas", "href": "#", "orden": 3, "activo": true }
+    ],
+    "virales": [
+      { "id": "1", "dia": "lunes", "dia_label": "Lunes · Viral del día", "titulo": "El video que paró a toda Mendoza", "descripcion": "Descripción del viral del lunes.", "archivo_video": "viral-lunes.mp4", "imagen_thumb": "thumb-lunes.jpg", "activo": true },
+      { "id": "2", "dia": "martes", "dia_label": "Martes · Viral del día", "titulo": "Título del viral del martes", "descripcion": "Descripción del viral del martes.", "archivo_video": "viral-martes.mp4", "imagen_thumb": "thumb-martes.jpg", "activo": false },
+      { "id": "3", "dia": "miercoles", "dia_label": "Miércoles · Viral del día", "titulo": "Título del viral del miércoles", "descripcion": "Descripción del viral del miércoles.", "archivo_video": "viral-miercoles.mp4", "imagen_thumb": "thumb-miercoles.jpg", "activo": false },
+      { "id": "4", "dia": "jueves", "dia_label": "Jueves · Viral del día", "titulo": "Título del viral del jueves", "descripcion": "Descripción del viral del jueves.", "archivo_video": "viral-jueves.mp4", "imagen_thumb": "thumb-jueves.jpg", "activo": false },
+      { "id": "5", "dia": "viernes", "dia_label": "Viernes · Viral del día", "titulo": "Título del viral del viernes", "descripcion": "Descripción del viral del viernes.", "archivo_video": "viral-viernes.mp4", "imagen_thumb": "thumb-viernes.jpg", "activo": false }
+    ],
+    "encuesta": [
+      { "id": "1", "texto": "Salud pública",  "votos_iniciales": 18, "activo": true, "orden": 1 },
+      { "id": "2", "texto": "Educación",      "votos_iniciales": 14, "activo": true, "orden": 2 },
+      { "id": "3", "texto": "Seguridad",      "votos_iniciales": 11, "activo": true, "orden": 3 },
+      { "id": "4", "texto": "Medio ambiente", "votos_iniciales": 9,  "activo": true, "orden": 4 },
+      { "id": "5", "texto": "Vivienda",       "votos_iniciales": 7,  "activo": true, "orden": 5 }
+    ]
+  }

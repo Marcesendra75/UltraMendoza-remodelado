@@ -1,0 +1,142 @@
+// ============================================================
+//  _masthead.scss — Ultra Mendoza
+//  Cabecera del diario: título grande + fecha + barra secciones
+// ============================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── MASTHEAD PRINCIPAL ────────────────────────────────────────
+.masthead {
+  background-color: var(--bg);
+  border-bottom: 1px solid var(--border);
+  padding: $space-6 $space-4 $space-5;
+  text-align: center;
+
+  @include respond-to('md') {
+    padding: $space-7 $space-5 $space-6;
+  }
+}
+
+// Título del diario
+.masthead__title {
+  font-family: var(--font-display);
+  font-size: clamp(40px, 8vw, 80px);
+  font-weight: 700;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--text-body);
+  margin-bottom: $space-3;
+
+  .palabra-1 {
+    color: var(--accent);
+    font-style: normal;
+  }
+
+  .palabra-2 {
+    font-style: italic;
+    color: var(--text-body);
+  }
+}
+
+// Línea de fecha y lugar
+.masthead__meta {
+  @include flex-center;
+  gap: $space-4;
+  flex-wrap: wrap;
+
+  span {
+    @include label-caps(var(--fs-caption));
+    color: var(--text-meta);
+  }
+
+  // Separador entre items
+  span + span::before {
+    content: '·';
+    margin-right: $space-4;
+    opacity: 0.5;
+  }
+}
+
+// Línea decorativa bordeaux debajo del título
+.masthead__divider {
+  width: 60px;
+  height: 3px;
+  background-color: var(--accent);
+  margin: $space-4 auto $space-3;
+  border-radius: $radius-full;
+}
+
+// ── BARRA DE SECCIONES ───────────────────────────────────────
+// La tira de categorías debajo del masthead
+.section-nav {
+  background-color: var(--bg-nav);
+  border-bottom: 1px solid var(--border);
+  position: sticky;
+  top: $navbar-height-mobile;
+  z-index: $z-sticky;
+
+  @include respond-to('lg') {
+    top: $navbar-height-desktop;
+  }
+}
+
+.section-nav__inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  gap: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+
+  &::-webkit-scrollbar { display: none; }
+}
+
+.section-nav__link {
+  display: inline-flex;
+  align-items: center;
+  padding: $space-3 $space-4;
+  font-family: var(--font-ui);
+  font-size: var(--fs-label-sm);
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--text-secondary);
+  text-decoration: none;
+  white-space: nowrap;
+  border-bottom: 2px solid transparent;
+  transition: $transition-fast;
+  @include focus-ring;
+
+  &:hover {
+    color: var(--text-body);
+    background-color: var(--bg-section);
+  }
+
+  &.active,
+  &[aria-current="page"] {
+    color: var(--accent);
+    border-bottom-color: var(--accent);
+  }
+
+  @include respond-to('md') {
+    padding: $space-3 $space-5;
+  }
+}
+
+// Indicador especial para "Lo que dice la gente"
+.section-nav__link--special {
+  color: var(--accent-light);
+
+  &::before {
+    content: '★';
+    margin-right: 5px;
+    font-size: 10px;
+  }
+
+  &:hover,
+  &.active {
+    color: var(--accent);
+  }
+}

@@ -1,0 +1,422 @@
+// ============================================================
+//  _virales.scss — Ultra Mendoza
+//  Card en index + página virales con player y votación
+// ============================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── CARD VIRALES EN INDEX ────────────────────────────────────
+.virales-promo {
+  background: linear-gradient(
+    135deg,
+    var(--color-primary-container) 0%,
+    var(--color-tertiary-container) 100%
+  );
+  border-radius: $radius-lg;
+  padding: $space-6;
+  display: flex;
+  align-items: center;
+  gap: $space-5;
+  text-decoration: none;
+  transition: $transition-base;
+  margin-block: $space-7;
+  overflow: hidden;
+  position: relative;
+
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(
+      circle at 80% 50%,
+      rgba(255,255,255,0.06) 0%,
+      transparent 60%
+    );
+    pointer-events: none;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: var(--shadow-elevated);
+
+    .virales-promo__btn {
+      background: rgba(255,255,255,0.25);
+      gap: 10px;
+    }
+    .virales-promo__fire {
+      animation: fire-shake 0.4s ease;
+    }
+  }
+
+  @include respond-max('sm') {
+    flex-direction: column;
+    text-align: center;
+    padding: $space-5;
+  }
+}
+
+@keyframes fire-shake {
+  0%, 100% { transform: rotate(0deg) scale(1); }
+  25%       { transform: rotate(-8deg) scale(1.1); }
+  75%       { transform: rotate(8deg) scale(1.1); }
+}
+
+.virales-promo__icon {
+  flex-shrink: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.virales-promo__fire {
+  font-size: 52px;
+  line-height: 1;
+  filter: drop-shadow(0 2px 8px rgba(255,100,0,0.4));
+}
+
+.virales-promo__days {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+}
+
+.virales-promo__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.virales-promo__label {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: $space-2;
+}
+
+.virales-promo__title {
+  font-family: var(--font-editorial);
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: $space-2;
+}
+
+.virales-promo__sub {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  color: rgba(255,255,255,0.75);
+  line-height: 1.5;
+}
+
+.virales-promo__btn {
+  @include flex-gap($space-2);
+  flex-shrink: 0;
+  background: rgba(255,255,255,0.15);
+  border: 1.5px solid rgba(255,255,255,0.3);
+  border-radius: $radius-full;
+  padding: 12px 22px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: #ffffff;
+  transition: $transition-base;
+  white-space: nowrap;
+
+  @include respond-max('sm') {
+    margin-top: $space-3;
+  }
+}
+
+// ── PÁGINA VIRALES ────────────────────────────────────────────
+
+// Cabecera de la página
+.virales-header {
+  text-align: center;
+  padding: $space-7 0 $space-5;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: $space-6;
+}
+
+.virales-header__fire { font-size: 48px; line-height: 1; margin-bottom: $space-3; }
+
+.virales-header__title {
+  font-family: var(--font-editorial);
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.1;
+  margin-bottom: $space-3;
+
+  span { color: var(--accent-light); }
+}
+
+.virales-header__sub {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  color: var(--text-secondary);
+  max-width: 500px;
+  margin: 0 auto $space-4;
+  line-height: 1.6;
+}
+
+.virales-header__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: var(--bg-chip);
+  color: var(--text-chip);
+  font-family: var(--font-ui);
+  font-size: 12px;
+  font-weight: 600;
+  padding: 4px 14px;
+  border-radius: $radius-full;
+
+  .badge-dot {
+    width: 7px; height: 7px;
+    border-radius: 50%;
+    background: #e53935;
+    animation: pulse-live 1.5s ease-in-out infinite;
+  }
+}
+
+// Grid de videos
+.virales-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+  padding-bottom: $space-8;
+
+  @include respond-to('md') {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  @include respond-to('xl') {
+    grid-template-columns: repeat(2, 1fr);
+    gap: $space-7;
+  }
+}
+
+// ── VIDEO CARD ────────────────────────────────────────────────
+.video-card {
+  background: var(--bg-card);
+  border: 0.5px solid var(--border);
+  border-radius: $radius-lg;
+  overflow: hidden;
+  box-shadow: var(--shadow-card);
+  transition: $transition-base;
+  display: flex;
+  flex-direction: column;
+
+  &:hover {
+    box-shadow: var(--shadow-elevated);
+    transform: translateY(-3px);
+  }
+
+  // Card del día destacado — más grande
+  &--featured {
+    @include respond-to('md') {
+      grid-column: span 2;
+      flex-direction: row;
+      align-items: stretch;
+
+      .video-card__player { flex: 1.4; }
+      .video-card__body   { flex: 1; }
+    }
+  }
+}
+
+// Contenedor del player de video
+.video-card__player {
+  position: relative;
+  background: #000;
+  overflow: hidden;
+
+  // Aspect ratio 16:9
+  &::before {
+    content: '';
+    display: block;
+    padding-top: 56.25%;
+  }
+
+  video,
+  iframe {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border: none;
+  }
+
+  // Overlay "HOY" para el video del día
+  .day-badge {
+    position: absolute;
+    top: $space-3;
+    left: $space-3;
+    background: #e53935;
+    color: #fff;
+    font-family: var(--font-ui);
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: $radius-full;
+    z-index: 2;
+  }
+
+  // Placeholder cuando no hay video todavía
+  .video-placeholder {
+    position: absolute;
+    inset: 0;
+    @include flex-center;
+    flex-direction: column;
+    gap: $space-3;
+    background: var(--bg-section);
+
+    .placeholder-icon  { font-size: 40px; opacity: 0.3; }
+    .placeholder-text  {
+      font-family: var(--font-ui);
+      font-size: 13px;
+      color: var(--text-meta);
+      text-align: center;
+      padding: 0 $space-5;
+    }
+  }
+}
+
+// Cuerpo de la card
+.video-card__body {
+  padding: $space-5;
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+}
+
+.video-card__day {
+  @include label-caps(10px);
+  color: var(--accent-light);
+  margin-bottom: $space-2;
+}
+
+.video-card__title {
+  font-family: var(--font-editorial);
+  font-size: var(--fs-headline-sm);
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.25;
+  margin-bottom: $space-3;
+}
+
+.video-card__desc {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  color: var(--text-secondary);
+  line-height: 1.6;
+  margin-bottom: $space-4;
+  @include text-clamp(3);
+  flex: 1;
+}
+
+// ── BOTÓN DE VOTO ─────────────────────────────────────────────
+.vote-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  background: var(--bg-section);
+  border: 1.5px solid var(--border);
+  border-radius: $radius-full;
+  padding: 10px 20px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  font-weight: 600;
+  color: var(--text-secondary);
+  cursor: pointer;
+  transition: $transition-base;
+  align-self: flex-start;
+  user-select: none;
+  position: relative;
+  overflow: hidden;
+
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(circle, rgba(255,255,255,0.3) 0%, transparent 70%);
+    opacity: 0;
+    transition: opacity 0.3s ease;
+  }
+
+  .vote-btn__icon  { font-size: 18px; transition: transform 0.3s cubic-bezier(0.34,1.56,0.64,1); }
+  .vote-btn__count { font-size: var(--fs-label); font-variant-numeric: tabular-nums; }
+  .vote-btn__label { font-size: 12px; }
+
+  // Estado: votado
+  &.voted {
+    background: var(--bg-chip);
+    border-color: var(--accent);
+    color: var(--accent);
+
+    .vote-btn__icon  { transform: scale(1.25); }
+  }
+
+  // Animación al votar
+  &.voting {
+    &::after { opacity: 1; }
+    .vote-btn__icon { animation: vote-pop 0.4s cubic-bezier(0.34,1.56,0.64,1); }
+  }
+
+  &:hover:not(.voted) {
+    background: var(--bg-chip);
+    border-color: var(--border-strong);
+    color: var(--text-body);
+    transform: translateY(-1px);
+  }
+
+  &:active { transform: scale(0.97); }
+}
+
+@keyframes vote-pop {
+  0%   { transform: scale(1); }
+  40%  { transform: scale(1.5) rotate(-10deg); }
+  70%  { transform: scale(0.9) rotate(5deg); }
+  100% { transform: scale(1.25); }
+}
+
+// Resultado total de votos de la semana
+.virales-total {
+  text-align: center;
+  padding: $space-6 0;
+  border-top: 1px solid var(--border);
+  margin-top: $space-4;
+
+  .total-num {
+    font-family: var(--font-editorial);
+    font-size: 48px;
+    font-weight: 700;
+    color: var(--text-heading);
+    line-height: 1;
+    display: block;
+  }
+
+  .total-label {
+    @include label-caps(11px);
+    color: var(--text-meta);
+    margin-top: $space-2;
+    display: block;
+  }
+}
+
+// Animación de entrada de votos
+@keyframes pulse-live {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50%       { opacity: 0.5; transform: scale(0.8); }
+}

@@ -1,0 +1,180 @@
+// ============================================================
+//  _footer.scss — Ultra Mendoza
+// ============================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+.main-footer {
+  background-color: var(--bg-nav);
+  border-top: 1px solid var(--border);
+  margin-top: $space-8;
+}
+
+// ── FOOTER SUPERIOR ───────────────────────────────────────────
+.footer__top {
+  padding: $space-7 0 $space-6;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-6;
+
+  @include respond-to('md') {
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: $space-7;
+  }
+}
+
+// Brand en el footer
+.footer__brand {
+  .footer-logo {
+    font-family: var(--font-editorial);
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-body);
+    text-decoration: none;
+    display: inline-block;
+    margin-bottom: $space-3;
+
+    .palabra-1 { color: var(--accent); }
+    .palabra-2 { font-style: italic; }
+  }
+
+  .footer-desc {
+    font-size: var(--fs-body-sm);
+    color: var(--text-secondary);
+    line-height: 1.6;
+    max-width: 280px;
+    margin-bottom: $space-4;
+  }
+
+  // Redes sociales (íconos)
+  .footer-social {
+    display: flex;
+    gap: $space-3;
+
+    a {
+      @include flex-center;
+      width: 36px;
+      height: 36px;
+      border-radius: $radius-full;
+      background-color: var(--bg-section);
+      border: 1px solid var(--border);
+      color: var(--text-secondary);
+      font-size: 15px;
+      text-decoration: none;
+      transition: $transition-fast;
+
+      &:hover {
+        background-color: var(--accent);
+        border-color: var(--accent);
+        color: #ffffff;
+      }
+    }
+  }
+}
+
+// Columnas de links
+.footer__col {
+  h4 {
+    @include label-caps(var(--fs-label-sm));
+    color: var(--text-meta);
+    margin-bottom: $space-4;
+  }
+
+  ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: $space-3;
+  }
+
+  a {
+    font-size: var(--fs-body-sm);
+    color: var(--text-secondary);
+    text-decoration: none;
+    transition: $transition-fast;
+
+    &:hover {
+      color: var(--accent);
+      padding-left: 4px;
+    }
+  }
+}
+
+// ── FOOTER INFERIOR ───────────────────────────────────────────
+.footer__bottom {
+  border-top: 1px solid var(--border);
+  padding: $space-4 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: $space-3;
+}
+
+.footer__copy {
+  font-size: var(--fs-caption);
+  color: var(--text-meta);
+}
+
+.footer__legal {
+  display: flex;
+  gap: $space-4;
+  list-style: none;
+  padding: 0;
+  margin: 0;
+
+  a {
+    font-size: var(--fs-caption);
+    color: var(--text-meta);
+    text-decoration: none;
+    transition: $transition-fast;
+
+    &:hover { color: var(--text-secondary); }
+  }
+}
+
+// ── FOOTER SIMPLE (páginas internas) ─────────────────────────
+.main-footer--simple {
+  .footer__top { display: none; }
+
+  .footer__bottom {
+    justify-content: center;
+    flex-direction: column;
+    text-align: center;
+    padding: $space-5 0;
+  }
+
+  .footer-logo-sm {
+    font-family: var(--font-editorial);
+    font-size: 20px;
+    font-weight: 700;
+    color: var(--text-body);
+    text-decoration: none;
+    margin-bottom: $space-3;
+    display: block;
+
+    .palabra-1 { color: var(--accent); }
+  }
+
+  .footer__nav {
+    display: flex;
+    gap: $space-4;
+    flex-wrap: wrap;
+    justify-content: center;
+    list-style: none;
+    padding: 0;
+    margin: 0 0 $space-3;
+
+    a {
+      font-size: var(--fs-body-sm);
+      color: var(--text-secondary);
+      text-decoration: none;
+      transition: $transition-fast;
+
+      &:hover { color: var(--accent); }
+    }
+  }
+}

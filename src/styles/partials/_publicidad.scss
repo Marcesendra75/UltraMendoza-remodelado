@@ -1,0 +1,162 @@
+// ============================================================
+//  _publicidad.scss — Ultra Mendoza
+//  Carruseles de publicidad + cards de publicidad
+// ============================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── SECCIÓN DE CARRUSELES DE PUBLICIDAD ──────────────────────
+// Dos carruseles apilados en columna debajo de Destacados
+.publi-carruseles {
+  display: flex;
+  flex-direction: column;
+  gap: $space-5;
+  margin-block: $space-6;
+}
+
+// Wrapper de cada carrusel individual
+.publi-carousel-wrap {
+  border-radius: $radius-lg;
+  overflow: hidden;
+  border: 0.5px solid var(--border);
+  box-shadow: var(--shadow-card);
+  background: var(--bg-card);
+  transition: $transition-base;
+
+  &:hover {
+    box-shadow: var(--shadow-elevated);
+
+    .carousel-control-prev,
+    .carousel-control-next {
+      opacity: 1;
+    }
+  }
+}
+
+// Etiqueta "PUBLICIDAD" arriba de cada carrusel
+.publi-carousel-label {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-meta);
+  opacity: 0.5;
+  text-align: center;
+  padding: 5px 0 2px;
+  background: var(--bg-card);
+  border-bottom: 1px solid var(--border);
+}
+
+// Imagen dentro del carrusel
+// Misma altura que el carrusel de noticias de Destacados
+.publi-carousel-wrap .carousel-item img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+
+  @include respond-to('md') {
+    height: 280px;
+  }
+
+  @include respond-to('lg') {
+    height: 320px;  // igual al carrusel de Destacados
+  }
+}
+
+// Controles de navegación — ocultos hasta hover
+.publi-carousel-wrap {
+  .carousel-control-prev,
+  .carousel-control-next {
+    width: 40px;
+    background: rgba(0, 0, 0, 0.25);
+    border-radius: $radius-sm;
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+
+  // Indicadores de posición
+  .carousel-indicators [data-bs-target] {
+    width: 7px;
+    height: 7px;
+    border-radius: $radius-full;
+    border: none;
+    background: rgba(255, 255, 255, 0.5);
+    transition: $transition-fast;
+  }
+
+  .carousel-indicators .active {
+    background: #ffffff;
+    width: 20px;
+  }
+}
+
+// ── CARDS DE PUBLICIDAD (3 en fila) ──────────────────────────
+// Ya definidas en _tecnologia.scss — las mantenemos acá
+// para tener todo lo de publicidad en un mismo lugar
+.publi-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: $space-4;
+  margin-block: $space-6;
+
+  @include respond-to('sm') {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+.publi-card {
+  background: var(--bg-card);
+  border: 1px dashed var(--border);
+  border-radius: $radius-lg;
+  min-height: 180px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: $space-2;
+  padding: $space-5;
+  text-decoration: none;
+  transition: $transition-base;
+  overflow: hidden;
+
+  &:hover {
+    box-shadow: var(--shadow-elevated);
+    border-style: solid;
+    border-color: var(--border-strong);
+  }
+
+  &.publi-card--imagen {
+    padding: 0;
+    border-style: solid;
+
+    img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+      display: block;
+      border-radius: $radius-lg;
+    }
+  }
+}
+
+.publi-card__label {
+  font-family: var(--font-ui);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--text-meta);
+  opacity: 0.5;
+}
+
+.publi-card__size {
+  font-family: var(--font-ui);
+  font-size: 11px;
+  color: var(--text-meta);
+  opacity: 0.4;
+}

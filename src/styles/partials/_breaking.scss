@@ -1,0 +1,102 @@
+// ============================================================
+//  _breaking.scss — Ultra Mendoza
+//  Barra de último momento + ticker de noticias
+// ============================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── BARRA BREAKING NEWS ───────────────────────────────────────
+.breaking-bar {
+  background-color: var(--bg-breaking);
+  color: var(--text-breaking);
+  min-height: $breaking-height;
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+}
+
+.breaking-bar__inner {
+  @include container;
+  display: flex;
+  align-items: center;
+  gap: $space-3;
+  padding-block: $space-2;
+}
+
+// Etiqueta "ÚLTIMO MOMENTO"
+.breaking-bar__tag {
+  @include label-caps(10px);
+  background-color: rgba(255, 255, 255, 0.18);
+  color: #ffffff;
+  padding: 3px 8px;
+  border-radius: $radius-sm;
+  white-space: nowrap;
+  flex-shrink: 0;
+  letter-spacing: 0.08em;
+}
+
+// Contenedor del ticker (overflow oculto)
+.breaking-bar__ticker {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+// Texto que se desplaza
+.breaking-bar__text {
+  font-family: var(--font-ui);
+  font-size: var(--fs-body-sm);
+  font-weight: 400;
+  color: rgba(255, 255, 255, 0.92);
+  white-space: nowrap;
+  display: inline-block;
+  animation: ticker-scroll 30s linear infinite;
+
+  &:hover {
+    animation-play-state: paused;
+  }
+
+  a {
+    color: rgba(255, 255, 255, 0.92);
+    text-decoration: none;
+
+    &:hover {
+      color: #ffffff;
+      text-decoration: underline;
+    }
+  }
+
+  // Separador entre noticias en el ticker
+  .ticker-sep {
+    margin: 0 $space-5;
+    opacity: 0.4;
+  }
+}
+
+// Animación del ticker
+@keyframes ticker-scroll {
+  0%   { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+// Sin animación si el usuario prefiere menos movimiento
+@media (prefers-reduced-motion: reduce) {
+  .breaking-bar__text {
+    animation: none;
+    white-space: normal;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}
+
+// ── VARIANTE ESTÁTICA (sin ticker) ───────────────────────────
+// Para cuando hay una sola noticia importante
+.breaking-bar--static {
+  .breaking-bar__text {
+    animation: none;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+}

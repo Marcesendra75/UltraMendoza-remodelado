@@ -1,0 +1,213 @@
+// ============================================================
+//  _tecnologia.scss — Ultra Mendoza
+//  Banner promo tecnología en index + página tecnología
+//  + cards de publicidad para rellenar espacios
+// ============================================================
+
+@use 'variables' as *;
+@use 'mixins' as *;
+
+// ── BANNER TECNOLOGÍA EN INDEX ────────────────────────────────
+.tecnologia-promo {
+  background: linear-gradient(
+    135deg,
+    #001022 0%,
+    #152539 60%,
+    #1a3a5c 100%
+  );
+  border-radius: $radius-lg;
+  padding: $space-6;
+  display: flex;
+  align-items: center;
+  gap: $space-5;
+  text-decoration: none;
+  transition: $transition-base;
+  margin-block: $space-5;
+  overflow: hidden;
+  position: relative;
+  border: 1px solid rgba(124, 141, 164, 0.2);
+
+  // Efecto de brillo digital
+  &::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    right: -10%;
+    width: 300px;
+    height: 300px;
+    background: radial-gradient(circle, rgba(124,141,164,0.08) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  // Líneas decorativas tipo circuito
+  &::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #7c8da4, transparent);
+    opacity: 0.4;
+  }
+
+  &:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 8px 32px rgba(0, 16, 34, 0.4);
+    border-color: rgba(124, 141, 164, 0.4);
+
+    .tecnologia-promo__btn {
+      background: rgba(124,141,164,0.25);
+      gap: 10px;
+    }
+
+    .tecnologia-promo__icon-wrap {
+      transform: scale(1.05);
+    }
+  }
+
+  @include respond-max('sm') {
+    flex-direction: column;
+    text-align: center;
+    padding: $space-5;
+  }
+}
+
+.tecnologia-promo__icon-wrap {
+  flex-shrink: 0;
+  width: 64px;
+  height: 64px;
+  border-radius: $radius-lg;
+  background: rgba(124, 141, 164, 0.12);
+  border: 1px solid rgba(124, 141, 164, 0.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 32px;
+  transition: $transition-base;
+}
+
+.tecnologia-promo__content {
+  flex: 1;
+  min-width: 0;
+}
+
+.tecnologia-promo__label {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: #7c8da4;
+  margin-bottom: $space-2;
+}
+
+.tecnologia-promo__title {
+  font-family: var(--font-editorial);
+  font-size: clamp(18px, 3vw, 26px);
+  font-weight: 700;
+  color: #ffffff;
+  line-height: 1.2;
+  margin-bottom: $space-2;
+}
+
+.tecnologia-promo__sub {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-sm);
+  color: rgba(255,255,255,0.6);
+  line-height: 1.5;
+}
+
+.tecnologia-promo__tags {
+  display: flex;
+  gap: $space-2;
+  flex-wrap: wrap;
+  margin-top: $space-3;
+
+  @include respond-max('sm') {
+    justify-content: center;
+  }
+}
+
+.tech-tag {
+  font-family: var(--font-ui);
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #b7c8e1;
+  background: rgba(183, 200, 225, 0.1);
+  border: 1px solid rgba(183, 200, 225, 0.2);
+  padding: 3px 8px;
+  border-radius: $radius-full;
+}
+
+.tecnologia-promo__btn {
+  display: inline-flex;
+  align-items: center;
+  gap: $space-2;
+  flex-shrink: 0;
+  background: rgba(124,141,164,0.15);
+  border: 1.5px solid rgba(124,141,164,0.35);
+  border-radius: $radius-full;
+  padding: 12px 22px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-label);
+  font-weight: 700;
+  color: #ffffff;
+  transition: $transition-base;
+  white-space: nowrap;
+
+  @include respond-max('sm') {
+    margin-top: $space-3;
+  }
+}
+
+// ── PÁGINA TECNOLOGÍA ─────────────────────────────────────────
+.tech-page-header {
+  text-align: center;
+  padding: $space-7 0 $space-5;
+  border-bottom: 1px solid var(--border);
+  margin-bottom: $space-6;
+}
+
+.tech-page-header__icon {
+  font-size: 48px;
+  line-height: 1;
+  margin-bottom: $space-3;
+}
+
+.tech-page-header__title {
+  font-family: var(--font-editorial);
+  font-size: clamp(28px, 5vw, 48px);
+  font-weight: 700;
+  color: var(--text-heading);
+  line-height: 1.1;
+  margin-bottom: $space-3;
+
+  span {
+    color: var(--color-on-tertiary-container);
+  }
+}
+
+.tech-page-header__sub {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  color: var(--text-secondary);
+  max-width: 520px;
+  margin: 0 auto $space-4;
+  line-height: 1.6;
+}
+
+.tech-page-header__tags {
+  display: flex;
+  gap: $space-2;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+// Chip especial para tecnología
+.chip--tecnologia {
+  background: var(--color-tertiary-container);
+  color: var(--color-on-tertiary-container);
+}

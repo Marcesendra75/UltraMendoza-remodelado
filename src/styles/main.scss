@@ -1,0 +1,22 @@
+// ============================================================
+//  main.scss — Ultra Mendoza · Punto de entrada
+//  Compilar con: sass --watch sass/main.scss css/style.css
+// ============================================================
+
+@use 'partials/variables' as *;
+@use 'partials/colors-light';
+@use 'partials/colors-dark';
+@use 'partials/reset';
+@use 'partials/typography';
+@use 'partials/mixins';
+@use 'partials/navbar';
+@use 'partials/masthead';
+@use 'partials/breaking';
+@use 'partials/cards';
+@use 'partials/sidebar';
+@use 'partials/grid';
+@use 'partials/footer';
+@use 'partials/playsports';
+@use 'partials/virales';
+@use 'partials/tecnologia';
+@use 'partials/publicidad';

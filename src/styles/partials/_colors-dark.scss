@@ -1,0 +1,105 @@
+// ============================================================
+//  _colors-dark.scss — Ultra Mendoza · Modo Oscuro
+//  Paleta "Vinícola Editorial Dark" — obsidiana + Bordeaux Malbec
+//  Se aplica con [data-theme="dark"] en <html>
+// ============================================================
+
+[data-theme="dark"] {
+
+  // ── SUPERFICIES ────────────────────────────────────────────
+  --color-surface:                  #131313;
+  --color-surface-dim:              #131313;
+  --color-surface-bright:           #393939;
+  --color-surface-container-lowest: #0e0e0e;
+  --color-surface-container-low:    #1c1b1b;
+  --color-surface-container:        #201f1f;
+  --color-surface-container-high:   #2a2a2a;
+  --color-surface-container-highest:#353534;
+  --color-background:               #131313;
+
+  // ── TEXTO SOBRE SUPERFICIES ────────────────────────────────
+  --color-on-surface:               #e5e2e1;
+  --color-on-surface-variant:       #dac1bf;
+  --color-on-background:            #e5e2e1;
+
+  // ── INVERSAS ──────────────────────────────────────────────
+  --color-inverse-surface:          #e5e2e1;
+  --color-inverse-on-surface:       #313030;
+
+  // ── BORDES / DIVISORES ────────────────────────────────────
+  --color-outline:                  #a28c8a;
+  --color-outline-variant:          #544341;
+
+  // ── PRIMARIO: Bordeaux Malbec ─────────────────────────────
+  // Usado con extrema moderación — CTA, estados activos, acentos
+  --color-primary:                  #ffb3ad;
+  --color-on-primary:               #5a1a19;
+  --color-primary-container:        #4a0e0e;
+  --color-on-primary-container:     #cc726d;
+  --color-primary-fixed:            #ffdad7;
+  --color-primary-fixed-dim:        #ffb3ad;
+  --color-on-primary-fixed:         #3d0506;
+  --color-on-primary-fixed-variant: #77302d;
+  --color-inverse-primary:          #954742;
+  --color-surface-tint:             #ffb3ad;
+
+  // ── SECUNDARIO ────────────────────────────────────────────
+  --color-secondary:                #c8c6c5;
+  --color-on-secondary:             #303030;
+  --color-secondary-container:      #474746;
+  --color-on-secondary-container:   #b7b5b4;
+  --color-secondary-fixed:          #e5e2e1;
+  --color-secondary-fixed-dim:      #c8c6c5;
+  --color-on-secondary-fixed:       #1b1b1c;
+  --color-on-secondary-fixed-variant:#474746;
+
+  // ── TERCIARIO ─────────────────────────────────────────────
+  --color-tertiary:                 #c8c6c5;
+  --color-on-tertiary:              #303030;
+  --color-tertiary-container:       #242424;
+  --color-on-tertiary-container:    #8c8b8b;
+  --color-tertiary-fixed:           #e4e2e1;
+  --color-tertiary-fixed-dim:       #c8c6c5;
+  --color-on-tertiary-fixed:        #1b1c1c;
+  --color-on-tertiary-fixed-variant:#474747;
+
+  // ── ERROR ─────────────────────────────────────────────────
+  --color-error:                    #ffb4ab;
+  --color-on-error:                 #690005;
+  --color-error-container:          #93000a;
+  --color-on-error-container:       #ffdad6;
+
+  // ── VARIANTE DE SUPERFICIE ────────────────────────────────
+  --color-surface-variant:          #353534;
+
+  // ── ALIAS FUNCIONALES (mismos nombres, distintos valores) ──
+  --bg:              var(--color-background);               // #131313
+  --bg-card:         var(--color-surface-container);        // #201f1f
+  --bg-nav:          var(--color-surface-container-low);    // #1c1b1b
+  --bg-section:      var(--color-surface-container-low);    // #1c1b1b
+  --bg-chip:         var(--color-surface-container-high);   // #2a2a2a
+  --bg-breaking:     var(--color-primary-container);        // #4a0e0e
+  --bg-sidebar:      var(--color-surface-container);
+
+  --text-heading:    var(--color-primary);                  // #ffb3ad
+  --text-body:       var(--color-on-surface);               // #e5e2e1
+  --text-secondary:  var(--color-on-surface-variant);       // #dac1bf
+  --text-chip:       var(--color-on-surface);               // #e5e2e1
+  --text-breaking:   #ffffff;
+  --text-meta:       var(--color-outline);                  // #a28c8a
+
+  --accent:          var(--color-primary);                  // #ffb3ad
+  --accent-light:    var(--color-on-primary-container);     // #cc726d
+  --accent-soft:     var(--color-surface-container-high);   // #2a2a2a
+
+  --border:          var(--color-outline-variant);          // #544341
+  --border-strong:   var(--color-outline);                  // #a28c8a
+  --divider:         rgba(255, 255, 255, 0.05);
+
+  --shadow-card:     0 2px 12px rgba(0, 0, 0, 0.35);
+  --shadow-elevated: 0 4px 24px rgba(0, 0, 0, 0.50);
+
+  // ── ESTADO: UP/DOWN ────────────────────────────────────────
+  --color-up:        #66bb6a;
+  --color-down:      #ef5350;
+}

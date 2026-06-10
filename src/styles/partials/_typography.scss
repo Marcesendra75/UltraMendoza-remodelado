@@ -1,0 +1,202 @@
+// ============================================================
+//  _typography.scss — Ultra Mendoza
+//  Escala tipográfica dual: Playfair/Inter (claro) y
+//  Libre Caslon/Literata/Inter (oscuro)
+// ============================================================
+
+@use 'variables' as *;
+
+// ── FUENTES BASE POR MODO ────────────────────────────────────
+// Las custom properties permiten que el modo oscuro cambie
+// la familia tipográfica automáticamente.
+
+:root,
+[data-theme="light"] {
+  --font-display:   'Playfair Display', Georgia, serif;
+  --font-editorial: 'Playfair Display', Georgia, serif;
+  --font-body:      'Inter', system-ui, sans-serif;
+  --font-ui:        'Inter', system-ui, sans-serif;
+}
+
+[data-theme="dark"] {
+  --font-display:   'Libre Caslon Text', Georgia, serif;
+  --font-editorial: 'Libre Caslon Text', Georgia, serif;
+  --font-body:      'Literata', Georgia, serif;
+  --font-ui:        'Inter', system-ui, sans-serif;
+}
+
+// ── ESCALA TIPOGRÁFICA ────────────────────────────────────────
+// Display — Título principal del diario (masthead)
+:root {
+  --fs-display-xl:    clamp(36px, 6vw, 64px);
+  --lh-display-xl:    1.05;
+  --ls-display-xl:    -0.03em;
+
+  // Titulares editoriales
+  --fs-display:       clamp(28px, 4vw, 48px);
+  --lh-display:       1.10;
+  --ls-display:       -0.02em;
+
+  --fs-headline-lg:   clamp(22px, 3vw, 32px);
+  --lh-headline-lg:   1.20;
+
+  --fs-headline-md:   clamp(18px, 2.5vw, 24px);
+  --lh-headline-md:   1.30;
+
+  --fs-headline-sm:   clamp(16px, 2vw, 20px);
+  --lh-headline-sm:   1.35;
+
+  // Cuerpo
+  --fs-body-lg:       18px;
+  --lh-body-lg:       1.75;   // generoso para lectura larga
+
+  --fs-body-md:       16px;
+  --lh-body-md:       1.65;
+
+  --fs-body-sm:       14px;
+  --lh-body-sm:       1.55;
+
+  // UI / Etiquetas
+  --fs-label:         14px;
+  --lh-label:         1.40;
+  --ls-label:         0.05em;
+
+  --fs-label-sm:      12px;
+  --lh-label-sm:      1.33;
+  --ls-label-sm:      0.08em;
+
+  --fs-caption:       11px;
+  --lh-caption:       1.45;
+}
+
+// ── MIXINS TIPOGRÁFICOS ───────────────────────────────────────
+
+// Titular editorial (Playfair / Libre Caslon según modo)
+@mixin editorial($size: var(--fs-headline-lg), $weight: 700) {
+  font-family: var(--font-editorial);
+  font-size: $size;
+  font-weight: $weight;
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+  color: var(--text-heading);
+}
+
+// Titular de display (masthead)
+@mixin display-title {
+  font-family: var(--font-display);
+  font-size: var(--fs-display-xl);
+  font-weight: 700;
+  line-height: var(--lh-display-xl);
+  letter-spacing: var(--ls-display-xl);
+  color: var(--text-body);
+}
+
+// Cuerpo de artículo
+@mixin body-text($size: var(--fs-body-md)) {
+  font-family: var(--font-body);
+  font-size: $size;
+  line-height: var(--lh-body-lg);
+  color: var(--text-body);
+}
+
+// Etiqueta de categoría (CHIP / SECTION LABEL)
+@mixin label-caps($size: var(--fs-label-sm)) {
+  font-family: var(--font-ui);
+  font-size: $size;
+  font-weight: 600;
+  line-height: var(--lh-label-sm);
+  letter-spacing: var(--ls-label-sm);
+  text-transform: uppercase;
+}
+
+// Metadato (fecha, autor)
+@mixin meta-text {
+  font-family: var(--font-ui);
+  font-size: var(--fs-caption);
+  font-weight: 400;
+  line-height: var(--lh-caption);
+  color: var(--text-meta);
+}
+
+// ── CLASES UTILITARIAS GLOBALES ──────────────────────────────
+// Se pueden usar directamente en HTML sin agregar SCSS extra
+
+.u-editorial       { font-family: var(--font-editorial); }
+.u-body            { font-family: var(--font-body); }
+.u-ui              { font-family: var(--font-ui); }
+
+.u-display         { @include display-title; }
+
+.u-headline-lg     {
+  @include editorial(var(--fs-headline-lg), 700);
+}
+.u-headline-md     {
+  @include editorial(var(--fs-headline-md), 700);
+}
+.u-headline-sm     {
+  @include editorial(var(--fs-headline-sm), 600);
+}
+
+.u-body-lg         { @include body-text(var(--fs-body-lg)); }
+.u-body-md         { @include body-text(var(--fs-body-md)); }
+.u-body-sm         { @include body-text(var(--fs-body-sm)); }
+
+.u-label           { @include label-caps(var(--fs-label)); }
+.u-label-sm        { @include label-caps(var(--fs-label-sm)); }
+.u-meta            { @include meta-text; }
+
+.u-text-heading    { color: var(--text-heading) !important; }
+.u-text-body       { color: var(--text-body) !important; }
+.u-text-secondary  { color: var(--text-secondary) !important; }
+.u-text-meta       { color: var(--text-meta) !important; }
+.u-text-accent     { color: var(--accent) !important; }
+
+// ── ESTILOS BASE HTML ────────────────────────────────────────
+// Aplica los valores por defecto a los tags nativos
+
+body {
+  font-family: var(--font-body);
+  font-size: var(--fs-body-md);
+  line-height: var(--lh-body-md);
+  color: var(--text-body);
+  background-color: var(--bg);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: var(--transition-theme);
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-editorial);
+  color: var(--text-heading);
+  line-height: 1.2;
+  margin-bottom: 0.5em;
+}
+
+h1 { font-size: var(--fs-display);     font-weight: 700; letter-spacing: -0.02em; }
+h2 { font-size: var(--fs-headline-lg); font-weight: 700; }
+h3 { font-size: var(--fs-headline-md); font-weight: 600; }
+h4 { font-size: var(--fs-headline-sm); font-weight: 600; }
+h5 { font-size: var(--fs-body-lg);     font-weight: 600; }
+h6 { font-size: var(--fs-body-md);     font-weight: 600; }
+
+p {
+  margin-bottom: 1em;
+  &:last-child { margin-bottom: 0; }
+}
+
+a {
+  color: var(--accent);
+  text-decoration: none;
+  transition: $transition-fast;
+
+  &:hover { color: var(--accent-light); }
+}
+
+strong, b { font-weight: 600; }
+small      { font-size: var(--fs-caption); }
+
+// Selección de texto — color de marca
+::selection {
+  background-color: var(--accent);
+  color: #ffffff;
+}
